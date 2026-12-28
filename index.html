@@ -1,1 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>군위고등학교 2학년 자료실</title>
+  <meta name="description" content="군위고등학교 2학년 학생들이 수업 자료와 정리 파일을 올리고 내려받는 자료실이에요.">
+  <meta property="og:title" content="군위고등학교 2학년 자료실">
+  <meta property="og:description" content="수업 자료와 정리 파일을 올리고 내려받는 자료실이에요.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="board">
+    <div class="wrap board-in">
+      <div>
+        <h1>군위고등학교 2학년 자료실</h1>
+        <p>수업 자료와 정리 파일을 올리고 내려받는 곳이에요.</p>
+      </div>
+      <button type="button" class="btn btn-chalk" id="openUpload">자료 올리기</button>
+    </div>
+  </header>
 
+  <main class="wrap">
+    <p class="notice" id="demoNotice" hidden>아직 구글 시트와 연결되지 않아 예시 자료를 보여 주고 있어요. 연결하면 실제 목록이 나타나요.</p>
+    <p class="notice notice-error" id="loadError" hidden></p>
+
+    <section class="filters" aria-label="자료 찾기">
+      <div class="field">
+        <label for="search">제목 검색</label>
+        <input type="search" id="search" placeholder="찾는 자료의 제목을 입력해 보세요" autocomplete="off">
+      </div>
+      <div class="chips" role="group" aria-label="과목" id="subjectFilter"></div>
+    </section>
+
+    <p class="count" id="count" aria-live="polite"></p>
+
+    <div class="list-head" aria-hidden="true">
+      <span>제목</span><span>올린 사람</span><span>올린 날짜</span><span></span>
+    </div>
+    <ul class="list" id="list"></ul>
+    <div class="empty" id="empty" hidden>
+      <p id="emptyText"></p>
+      <button type="button" class="btn btn-line" id="emptyAction"></button>
+    </div>
+  </main>
+
+  <dialog id="uploadDialog" aria-labelledby="uploadTitle">
+    <form id="uploadForm" novalidate>
+      <h2 id="uploadTitle">자료 올리기</h2>
+      <div class="field">
+        <label for="fTitle">제목 *</label>
+        <input id="fTitle" name="title" maxlength="100" placeholder="예: 쎈 고2 수학 정리 파일" required>
+      </div>
+      <div class="field">
+        <label for="fSubject">과목 *</label>
+        <select id="fSubject" name="subject" required><option value="">선택</option></select>
+      </div>
+      <div class="field">
+        <label for="fUploader">올린 사람</label>
+        <input id="fUploader" name="uploader" maxlength="20" placeholder="비워 두면 익명으로 올라가요">
+      </div>
+      <div class="field">
+        <label for="fFile">파일 * <span class="hint">200MB 이하</span></label>
+        <input type="file" id="fFile" name="file" required>
+      </div>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <div class="actions">
+        <button type="button" class="btn btn-line" id="cancelUpload">취소</button>
+        <button type="submit" class="btn btn-green" id="submitUpload">올리기</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="config.js?v=5"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>

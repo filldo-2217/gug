@@ -1,0 +1,9 @@
+{
+  "name": "gunwi-high-archive",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "rm -rf dist && mkdir dist && cp index.html styles.css app.js config.js dist/",
+    "dev": "python3 -m http.server 5173 --bind 0.0.0.0"
+  }
+}
